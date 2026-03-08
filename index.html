@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL TEAM TRANS - Rental Mobil Terpercaya</title>
+    <style>
+        /* --- RESET & BASIC STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* GANTI URL INI DENGAN 'gambar.jpg' JIKA SUDAH PUNYA FILE */
+            background-image: url("el.jpg"); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* EFEK GELAP (OVERLAY) DI ATAS GAMBAR */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Gelap 70% */
+            z-index: -1;
+        }
+
+        /* --- HEADER & LOGO --- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid #ffcc00;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid #ffcc00;
+            background: white;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        /* --- IKLAN TOP UP GAME (MOVING) --- */
+        .ad-banner {
+            background: linear-gradient(90deg, #1a1a1a, #2c3e50, #1a1a1a);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 1px solid #ffcc00;
+            margin-bottom: 20px;
+        }
+
+        .ad-content {
+            display: inline-block;
+            animation: scrollAds 15s linear infinite;
+        }
+
+        .ad-item {
+            display: inline-block;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        @keyframes scrollAds {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- CONTAINER UTAMA --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* --- UNIT MOBIL --- */
+        .unit-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .unit-card {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ffcc00;
+            transition: transform 0.3s;
+        }
+
+        .unit-card:hover {
+            transform: scale(1.05);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .unit-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* --- RUTE --- */
+        .route-section {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .route-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #555;
+        }
+        .route-item:last-child { border-bottom: none; }
+
+        /* --- INFORMASI KONTAK & ALAMAT (BARU) --- */
+        .contact-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: left;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-info h3 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .info-icon {
+            font-size: 1.2rem;
+            color: #ffcc00;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #ffcc00;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- TOMBOL SOSMED --- */
+        .social-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .btn-wa { background: #25D366; }
+        .btn-ig { background: #E1306C; }
+        .btn-tt { background: #000000; border: 1px solid #333; }
+        .btn-email { background: #EA4335; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #000;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <!-- GANTI src="logo.jpg" JIKA SUDAH PUNYA FILE LOGO -->
+            <img src="el.jpg" alt="Logo" class="logo-img">
+            <h1>EL TEAM TRANS</h1>
+        </div>
+    </header>
+
+    <!-- IKLAN TOP UP GAME BERGERAK -->
+    <div class="ad-banner">
+        <div class="ad-content">
+            <span class="ad-item">⚡ TOP UP GAME MURAH ⚡</span>
+            <span class="ad-item">⚡ PRO VOUCHER ⚡</span>
+            <span class="ad-item">⚡ CEPAT & AMAN ⚡</span>
+            <span class="ad-item">⚡ DISKON SPESIAL ⚡</span>
+            <span class="ad-item">⚡ EL TEAM TRANS PARTNER ⚡</span>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- BAGIAN UNIT MOBIL -->
+        <div class="unit-section">
+            <h2>Armada Kami</h2>
+            <p>Pilih mobil yang sesuai dengan kebutuhan perjalanan Anda.</p>
+            
+            <div class="unit-grid">
+                <div class="unit-card">
+                    <img src="elxenia.jpg" alt="All Nex XENIA" class="unit-img">
+                    <h3>All Nex XENIA</h3>
+                    <p style="font-size: 0.9rem; color: #ccc;">Kapasitas 6-7 orang | Door to door | Servis makan | Carter drop (PP)</p>
+                </div>
+
+                <div class="unit-card">
+                    <img src="inovarebon.jpg" alt="Inova Reborn" class="unit-img">
+                    <h3>Inova Reborn</h3>
+                    <p style="font-size: 0.9rem; color: #ccc;">Kapasitas 6-7 orang | Carter drop (PP) | Antar jemput bandara | Travel door to door | Servis makan</p>
+                </div>
+                <div class="unit-card">
+                    <img src="hiace.jpg" alt="Hiace Commuter" class="unit-img">
+                    <h3>Hiace Commuter</h3>
+                    <p style="font-size: 0.9rem; color: #ccc;">Kapasitas 14-15 seat | Pariwisata | Carter drop (PP) | Travel door to door | Servis makan</p>
+                </div>
+
+                <div class="unit-card">
+                    <img src="elf.jpg" alt="Elf Long" class="unit-img">
+                    <h3>Elf Long</h3>
+                    <p style="font-size: 0.9rem; color: #ccc;">Kapasitas 19 seat | Ziarah wali(pariwisata) | Travel door to door | Servis makan | Carter drop (PP)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN RUTE -->
+       <div class="route-section">
+    <h2 style="text-align: center; margin-bottom: 15px;">MELAYANI RUTE JAWA - BALI (VIA TOL TRANS JAWA) (DOOR TO DOOR)</h2>
+    <div class="route-item">
+        <span>📍 JABODETABEK - SURABAYA - BALI (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - YOGYAKARTA (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - BLORA (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - SEMARANG (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - SOLO (PP)</span>
+    </div>
+
+    <h2 style="text-align: center; margin: 20px 0 15px 0;">MELAYANI RUTE VIA SELATAN (DOOR TO DOOR)</h2>
+    <div class="route-item">
+        <span>📍 JABODETABEK - BANDUNG (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - GARUT (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - TASIK (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - CIAMIS (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - BANJAR (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - PANGANDARAN (PP)</span>
+    </div>
+    <div class="route-item">
+        <span>📍 JABODETABEK - CILACAP (PP)</span>
+    </div>
+
+    <h2 style="text-align: center; margin: 20px 0 15px 0;">MELAYANI JASA PENGIRIMAN PAKET (SAMEDAY)</h2>
+    <div class="route-item">
+        <span>📦 Layanan pengiriman cepat (SAMEDAY)</span>
+    </div>
+</div>
+
+        <!-- BAGIAN INFORMASI KONTAK & ALAMAT (BARU) -->
+        <div class="contact-section">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #ffcc00;">Informasi Kontak & Lokasi</h2>
+            
+            <div class="contact-grid">
+                <!-- Kolom Kiri: Info Teks -->
+                <div class="contact-info">
+                    <h3>📍 Kantor Pusat</h3>
+                    <div class="info-item">
+                        <span class="info-icon">🏢</span>
+                        <p><strong>Alamat:</strong><br>Jl. Pesanggrahan No.168 9, RT.9/RW.7,<br>Pd. Betung, Jakarta, Kota Tangerang Selatan, Banten 12250</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <p><strong>Telepon / WA:</strong><br>087796125246</p>
+                        </div>
+                    <div class="info-item">
+                        <span class="info-icon">🕒</span>
+                        <p><strong>Jam Operasional:</strong><br>Senin - Minggu: 24 Jam</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <p><strong>Email:</strong><br>elteamtrans07@gmail.com</p>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Peta Google Maps -->
+                <div class="map-container">
+                    <!-- Ini adalah Embed Google Maps (Placeholder Jakarta) -->
+                    <a href="https://maps.app.goo.gl/PuaaHHbKJ2hBd2AL7" target="_blank">
+    <img src="maps.jpg" alt="El Trans" style="width:100%; max-width:600px; border:1px solid #ccc;">
+</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOMBOL SOSMED OTOMATIS -->
+        <h2 style="margin-bottom: 20px;">Hubungi Kami</h2>
+        <div class="social-buttons">
+            
+            <!-- WHATSAPP -->
+            <a href="https://wa.me/6287796125246?text=Halo/%20assalamualaikum,%20dengan%20admin%20el%20team%20trans?" class="btn btn-wa" target="_blank">
+                WhatsApp
+            </a>
+
+            <!-- INSTAGRAM -->
+            <a href="https://www.instagram.com/els_trans?igsh=MXhkZWJtaW5rdzM4MA==" class="btn btn-ig" target="_blank">
+                Instagram
+            </a>
+
+            <!-- TIKTOK -->
+            <a href="https://www.facebook.com/share/1GMme9Hemv/" class="btn btn-tt" target="_blank">
+                Facebook
+            </a>
+
+            <a href="mailto:elteamtrans07@gmail.com" class="btn btn-email">
+                Email
+            </a>
+            
+
+        </div>
+
+    </div>
+
+    <footer>
